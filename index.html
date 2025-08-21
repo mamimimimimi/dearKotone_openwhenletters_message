@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dear Kotone / Open when letters — テンプレート</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#FFF7EE; --accent:#FF8C42; --text:#553B2E; --gold:#D4AF37; --card:#fff6f0; }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:"Noto Sans JP", system-ui, -apple-system, "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg), #fffaf3); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .container{ width:100%; max-width:720px; background:#fffdf9; border-radius:18px; box-shadow:0 10px 30px rgba(85,59,46,0.12); overflow:hidden; }
+    header{ padding:24px; background:linear-gradient(90deg, rgba(255,140,66,0.10), rgba(255,160,90,0.05)); text-align:center; }
+    .main-title{ font-family:'Playfair Display', serif; font-weight:700; font-size:2rem; line-height:1.25; margin:0; color:var(--text); }
+    .subtitle{ font-family:'Noto Sans JP', sans-serif; font-size:1rem; font-weight:400; margin-top:8px; color:var(--text); }
+    .menu, .content{ padding:24px; }
+    .person-btn{ display:block; width:100%; margin:8px 0; padding:14px 16px; font-size:1rem; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,248,240,0.95)); border:2px solid var(--gold); color:var(--text); text-align:left; cursor:pointer; box-shadow:0 6px 14px rgba(85,59,46,0.06); transition:transform .15s ease, box-shadow .15s ease; }
+    .person-btn:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(85,59,46,0.12) }
+    .video-wrap{ position:relative; padding-top:56.25%; border-radius:10px; overflow:hidden; background:#000; }
+    .video-wrap iframe, .video-wrap .message{ position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+    .back{ margin-top:12px; display:inline-block; padding:8px 12px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer; }
+    .message{ padding:18px; overflow-y:auto; background:#fff6f0; height:100%; font-size:1.05rem; line-height:1.6; color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="main-title" id="siteTitle">Dear Kotone<br>Open when letters</div>
+      <div class="subtitle" id="subtitle">離れていても、心はそばに — CHのみんなからのメッセージ</div>
+    </header>
+
+    <section class="menu" id="menu">
+    </section>
+
+    <section class="content" id="content" style="display:none">
+      <h2 id="person-title" aria-live="polite"></h2>
+      <div class="video-wrap" id="viewer" aria-live="polite"></div>
+      <button class="back" id="backBtn">← メニューへ戻る</button>
+    </section>
+  </div>
+
+  <script>
+    const CONFIG = {
+      titleLine1: 'Dear Kotone',
+      titleLine2: 'Open when letters',
+      themeTitle: 'CHのみんなからのメッセージ',
+      subtitlePrefix: '離れていても、心はそばに — ',
+      people: [
+        { id:'mami', name:'まみ', type:'text', text:`琴音へ
+琴音に最初に会ったときを思い返すと、正直、明るい！！ちょっと怖い！？って思った。笑
+でも一緒に過ごしていくうちに、ただ明るいだけじゃなくて、その場の誰も傷つけない笑いでみんなを盛り上げたり、人の話をちゃんと聞きながらポジティブに返してくれたりするところが分かってきて、気づけば本当に大事な存在になってました。
+夜中に会えば絶対朝まで話しちゃったり、深夜にドラムの音が聞こえて「琴音いる！」ってフリスペに行ったり…そういう時間がなくなるのは、正直めちゃめちゃ寂しいです。
+琴音が留学に行って、これからチェルシーで深夜まで語るってことはさらになくなるんだろうなって思います。健全かもしれないけど、そんな日々がなくなるのはやっぱりすごく寂しい。
+私がしんどいときに、重たくならずに聞いてくれたり、自然に気を紛らわせてくれたのは本当に救われた。
+私がスキンシップそんなに得意じゃないけど、「愛海〜！」ってかわいい笑顔で近づいて抱きしめてくれるの、もうあんまりされなくなるんだと考えたらとっても寂しいです。
+琴音がいたから、チェルシーでの生活は何倍も楽しかったし、充実してた。出会ってくれてありがとう。
+寂しい。けど、でもそれ以上に応援してるし、琴音もわかってると思うけど、琴音なら絶対楽しんでるだろうし大丈夫だと思う。
+でも、もし不安になったり悲しいことがあったら、ほんとに遠慮せずLINE電話してね。
+帰ってきたときには、もっと大人になった私たちで、またいっぱい語ろう。
+愛海より` },
+        { id:'yurino', name:'ゆりの', type:'text', text:`琴音へ
+どこに行っても笑顔で楽しめるであろう琴音だからこそ、笑顔で行ってらっしゃいと言えます。1年間、価値観も文化も違う場所できっといろいろなことが起きるだろうけど、全部楽しんできてね。たまにでいいからインスタに写真あげたりして欲しいな。チェルシーで琴音に会えて本当によかったです。アフリカから帰ってきたらまた一緒に飲みましょう。` },
+        { id:'karen', name:'かれん', type:'text', text:`ことねさん、
+美人すぎてビビり散らかしてます。あまり話した回数は多くないけれど、クッキー食べてる時に「何味なの〜？」ってフランクに話しかけてもらった時、内心ガッツポーズしました。もう遅いかもしれないけど、全然まだまだ絡みたいです！！アフリカ留学、すごく素敵です！夢、叶えてきてください！！！` },
+        { id:'suzuka', name:'すずか', type:'text', text:`ことねへ
+留学行ってらっしゃい！
+またアフリカで会おうね〜！` },
+        { id:'ayame', name:'あやめ', type:'text', text:`愛するこっちゃんへ🫶🏻
+約1年半ありがとう！！！最初はこなの相部屋として仲良くしなきゃ！とか思っちゃってたけど、クリスマスぐらいからこっちゃんと仲良くなれて今では私にとって可愛くて話してて楽しい大好きな先輩です。
+全然実感が湧かないんだけど、こっちゃんがチェルシーからいなくなって留学に行っちゃうなんて悲しすぎるよー😭😭😭でもこっちゃんならことねパワーでどんな所でもやっていけると信じてます✨こんな生意気な後輩と仲良くしてくれてはんとーにありがと！！
+帰ってきたらたっくさんルワンダのお土産話聞きたいし、(バイクニキも)チェルシー退寮も会ってくれたら嬉しいな☺️元気に帰ってきてねーー！！！！だいすきだーー💖` },
+        { id:'kahoko', name:'かほこ', type:'text', text:`ことねさんへ
+CHではたくさんお世話になりました🙇
+ことねさんがいるCHの空間はいつも賑やかで、一言一言も皆んなを和らげる力があって、存在がもう素敵だなぁと感じています！
+チェルシーのイベントを含め、忙しい中いろんなことを全力で笑顔で取り組んでる姿も尊敬しています！
+リビングで話しかけてくれたり、スポッチャに連れて行ったりもしてくれてありがとうございました！
+留学頑張ってください！応援しています😊` },
+        { id:'yuu', name:'ゆう', type:'text', text:`ことねさん一年半の間ありがとうございました！ことねさんから滲み出る、「人生面白く生きたろイズム」にめっちゃ影響を受け続けました！
+後輩として、ずっと可愛がってくれてありがとうございました！新一年生が入ってきても、いつも通り後輩として接してくれてなまら嬉しかったです！生意気なガキの対応をしても、怒らなかったことねさんの器のデカさを感じる一年半でした笑
+ことねさんに去年バイト紹介してもらったのがめっちゃ印象に残ってます！一週間で辞めちゃってスンマソン〜
+楽しい一年半でした！ことねさんとの出会いで人生がhappyな方向になりました！ことねさん！いってらっしゃい！絶対、絶対また会いましょう！` },
+        { id:'kamui', name:'かむい', type:'text', text:`ことねさんへ
+短い間でしたがありがとうございました。言語だったりドラムだったり、全力で打ち込むことねさんはとてもカッコよくて尊敬してます。留学頑張ってください！そして楽しんでください！` },
+        { id:'kaisei', name:'かいせい', type:'text', text:`ことね、
+チェルシーからの卒業おめでとう🌱
+スワヒリ語で劇してたり、
+僕もいったことないアフリカの主食、
+ウガリについて熱弁してたり…
+尊敬と謎が入り混じってました。笑
+チェルシーにいてくれてよかった、
+日本帰ってきたら話聞かせてねー！
+いってらっしゃい！` },
+        { id:'yagi_ayaka', name:'やぎあやか', type:'text', text:`ことねさんへ
+初めて卒寮すると聞いた時は、まだことねさんとあまり話したことがなかったので、それまでに少しでも話したい！と思いました。だから、一緒にケーキを食べたり楽しくお話できるようになって本当に嬉しかったです。
+とっても明るくて可愛らしいことねさんは、きらきらしていて話しているだけで笑顔になれます✨留学先でも、ことねさんの明るさを武器に頑張ってください！応援しています！！またお会いできる日を楽しみにしています⸜❤⸝‍今まで本当にありがとうございました！` },
+        { id:'tashiro', name:'田代', type:'text', text:`琴音へ
+もう現地へ着いた頃でしょうか？
+入寮当時は意外にも10期の中であんまり交流がなく、名前を呼んではいけないS君のそばに付いて回る小柄な彼女という印象があまりにも強かった貴方。そんなS君関連であんなことこんなことあり、昨年の今くらいの時期から仲良くなるにつれ、貴方の内なるパッション、溢れ出る自己肯定感、縦横無尽天真爛漫邪智暴虐に生きる様を知りました。良い意味でも悪い意味でもかなり悪い意味でも自由だった怪獣の花唄が聞けなくなるのはとても寂しいです。帰っても好きピを家に連れ込むため戻ってこないという判断も貴方らしい。でもそんな本能のまま生きる貴方だからこそ、こんなにもみんなから愛されているのだと思います。そんな誰よりも可愛くてチョロくてあざとい貴方ならアフリカの奥地でもきっと大丈夫でしょう。頭ポンポンされただけでコロッとなるのはマア君やカイ君を含めてこれで何人目か分からねぇけれど、どうぞ元気に頑張ってくださいね。帰ってきたら、愛され怪獣がルワンダに上陸して暴れ回るパニック映画を一緒に鑑賞しましょう。
+أتمنى أن يقضي الوحش المحبوب رحلة رائعة.` },
+        { id:'haruna', name:'はるな', type:'text', text:`ことねさんへ
+　今までありがとうございました。短い期間でしたが、たくさんお話できて楽しかったです！ことねさんは人見知りなのに、12期と仲良くなろうと頑張ってくれて本当に嬉しかったです。一緒にオムライスを作ったり、高尾山に登ったりできてとても楽しかったし、ことねさんが企画してくれて良かったなと思っています！また日本に帰ってきたらぜひチェルシーに遊びに来てください！！可愛くて元気なことねさんが大好きです♡留学頑張ってください！
+陽菜より` },
+        { id:'ichika', name:'いちか', type:'text', text:`ことねさんへ！
+ことねさんはド派手髪色明るい同士で同じ感性を持っていると勝手に思っていて勝手に嬉しくなっています！
+初めての時もすごく話しやすくて面白くて、もっとたくさん恋バナ聞かせて欲しかったし、もっとたくさん話したかったので、またチェルシーに来て、たくさんお話しして欲しいなと思っています😆
+辛い時は無理せずに、思い切り楽しんで、たくさんのことを吸収できるような最高の留学生活になるように心から願っています✨` },
+        { id:'mai', name:'まい', type:'text', text:`ことねちゃん、卒寮おめでとう！
+たくさん話したことがないけど、ことねちゃんはいつも自分の考えをしっかり持っていて、すごく素敵だなって思ってました♡
+きっとどこに行っても、自分らしく楽しい道を見つけられると思う！留学先でたくさんの幸せな思い出ができますように✨` }
+      ]
+    };
+
+    const menu = document.getElementById('menu');
+    const content = document.getElementById('content');
+    const viewer = document.getElementById('viewer');
+    const personTitle = document.getElementById('person-title');
+    const backBtn = document.getElementById('backBtn');
+
+    function applyHeader(){
+      document.getElementById('siteTitle').innerHTML = CONFIG.titleLine1 + '<br>' + CONFIG.titleLine2;
+      document.getElementById('subtitle').textContent = CONFIG.subtitlePrefix + CONFIG.themeTitle;
+      document.title = CONFIG.titleLine1 + ' ' + CONFIG.titleLine2 + ' — ' + CONFIG.themeTitle;
+    }
+
+    function buildMenu(){
+      menu.innerHTML = CONFIG.people.map(p => (
+        `<button class="person-btn" data-id="${p.id}">${p.name}</button>`
+      )).join('');
+      menu.querySelectorAll('.person-btn').forEach(btn => {
+        btn.addEventListener('click', () => showPerson(btn.dataset.id));
+      });
+    }
+
+    function normalizeYouTube(url){
+      try{
+        const u = new URL(url);
+        if(u.hostname.includes('youtu.be')){
+          return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+        }
+        if(u.pathname.startsWith('/shorts/')){
+          return `https://www.youtube.com/embed/${u.pathname.split('/')[2]}`;
+        }
+        const id = u.searchParams.get('v');
+        if(id){ return `https://www.youtube.com/embed/${id}`; }
+        if(u.pathname.startsWith('/embed/')) return url;
+      }catch(e){}
+      return url;
+    }
+
+    function showPerson(id){
+      const entry = CONFIG.people.find(p => p.id === id);
+      if(!entry) return;
+      menu.style.display = 'none';
+      content.style.display = 'block';
+      personTitle.textContent = entry.name + ' さんからのメッセージ';
+
+      if(entry.type === 'youtube' && entry.url){
+        const embed = normalizeYouTube(entry.url);
+        viewer.innerHTML = `<iframe src="${embed}" allowfullscreen></iframe>`;
+      } else if(entry.type === 'text' && entry.text){
+        const txt = String(entry.text).replace(/\n/g, '<br>');
+        viewer.innerHTML = `<div class="message">${txt}</div>`;
+      } else {
+        viewer.innerHTML = `<div class="message">コンテンツが見つかりませんでした。</div>`;
+      }
+    }
+
+    function back(){
+      content.style.display = 'none';
+      menu.style.display = 'block';
+      viewer.innerHTML = '';
+    }
+
+    applyHeader();
+    buildMenu();
+    backBtn.addEventListener('click', back);
+  </script>
+</body>
+</html>
